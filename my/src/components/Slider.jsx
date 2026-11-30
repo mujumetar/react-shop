@@ -57,7 +57,7 @@ const Slider = () => {
         const active = (res.data || [])
           .filter(s => s.isActive)
           .sort((a, b) => a.order - b.order);
-        if (active.length) setSlides(active);
+        if (active.length) { setSlides(active); setCurrent(0); } // restart at slide 1 when real slides arrive
       })
       .catch(() => {/* fallback will show */});
   }, []);
@@ -87,7 +87,8 @@ const Slider = () => {
   }, [resetTimer]);
 
 
-  const slide = items[current];
+  // Never point past the end of the list (the slide count can change when the API answers)
+  const slide = items[Math.min(current, items.length - 1)] || FALLBACK[0];
 
   /* real image from API, or our own kachariyu photo for fallback slides */
   const visual = slide.image || (current % 2 ? blackKachariyu : whiteKachariyu);

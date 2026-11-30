@@ -272,6 +272,34 @@
 
 <body>
   <div id="root"></div>
+  <!-- White-screen guard: reload once if the app's files fail to load (e.g. after a new deploy) -->
+  <script>
+    (function () {
+      function reloadOnce() {
+        try { if (sessionStorage.getItem('dk-reloaded')) return; sessionStorage.setItem('dk-reloaded', '1'); } catch (e) { return; }
+        location.reload();
+      }
+      window.addEventListener('error', function (e) {
+        var t = e && e.target;
+        if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK') && /\/assets\//.test(t.src || t.href || '')) reloadOnce();
+      }, true);
+      window.addEventListener('vite:preloadError', function (e) { e.preventDefault(); reloadOnce(); });
+      // Clear the flag once the app has rendered, so a future deploy can reload again
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.children.length) { try { sessionStorage.removeItem('dk-reloaded'); } catch (e) {} }
+        }, 3000);
+      });
+      // Last resort: never leave a blank page
+      setTimeout(function () {
+        var root = document.getElementById('root');
+        if (root && !root.children.length) {
+          root.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FBF5EA;font-family:system-ui,sans-serif;text-align:center;padding:24px"><div><div style="font-size:40px">🪔</div><p style="color:#2A1810;font-size:18px;margin:8px 0 18px">Dilkhush is taking longer to load.</p><a href="" onclick="location.reload();return false" style="background:#8A1C1C;color:#FFF7EA;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600">Tap to reload</a></div></div>';
+        }
+      }, 15000);
+    })();
+  </script>
   <script type="module" src="/src/main.jsx"></script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>

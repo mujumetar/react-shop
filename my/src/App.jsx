@@ -46,9 +46,11 @@ const CartProvider = ({ children }) => {
     const storedCart = localStorage.getItem('cart');
     const storedOrders = localStorage.getItem('orders');
     const storedAddresses = localStorage.getItem('savedAddresses');
-    if (storedCart) setCart(JSON.parse(storedCart));
-    if (storedOrders) setOrders(JSON.parse(storedOrders));
-    if (storedAddresses) setSavedAddresses(JSON.parse(storedAddresses));
+    // A corrupted saved value must never crash the whole site
+    const safe = (raw, fallback) => { try { const v = JSON.parse(raw); return Array.isArray(v) ? v : fallback; } catch { return fallback; } };
+    if (storedCart) setCart(safe(storedCart, []));
+    if (storedOrders) setOrders(safe(storedOrders, []));
+    if (storedAddresses) setSavedAddresses(safe(storedAddresses, []));
   }, []);
 
   useEffect(() => { localStorage.setItem('cart', JSON.stringify(cart)); }, [cart]);
