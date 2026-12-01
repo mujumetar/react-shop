@@ -21,6 +21,7 @@ import GlobalLoader from './GlobalLoader';
 import Checkout from './components/Checkout';
 import Qna from './components/Qna';
 import { SectionHead, PageBanner, Ornament, Lotus } from './components/Ornament';
+import { Seo, breadcrumb, SITE, DEFAULT_IMAGE } from './seo';
 import whiteKachariyuImg from './img/white.jpeg';
 import blackKachariyuImg from './img/black.jpeg';
 
@@ -381,7 +382,7 @@ const ProductCard = () => {
 
         <div className="pgrid">
           {products.map((product) => (
-            <div key={product._id} className="pcard" onClick={() => navigate(`/product/${product._id}`)}>
+            <div key={product._id} className="pcard" onClick={() => navigate(`/product/${product.slug || product._id}`)}>
               {/* Image */}
               <div className="pcard-img">
                 {(product.img_url || fallbackImage(product.name))
@@ -421,7 +422,7 @@ const ProductCard = () => {
                     <span className="pcard-price">₹{product.price}</span>
                     {product.originalPrice && <span className="pcard-orig">₹{product.originalPrice}</span>}
                   </div>
-                  <button className="pcard-go" aria-label={`View ${product.name}`} onClick={e => { e.stopPropagation(); navigate(`/product/${product._id}`); }}>
+                  <button className="pcard-go" aria-label={`View ${product.name}`} onClick={e => { e.stopPropagation(); navigate(`/product/${product.slug || product._id}`); }}>
                     <ArrowRight size={15} />
                   </button>
                 </div>
@@ -455,8 +456,35 @@ function ProductDetail({ product, onClose }) {
     navigate('/cart');
   };
   const originalPrice = Math.round(product.price * 1.3);
+  const productPath = `/product/${product.slug || product._id}`;
+  const cleanName = String(product.name || '').replace(/\s+/g, ' ').trim();
+  const seoDesc = (product.description
+    ? `${product.description} — ₹${product.price}/kg from Dilkhush, Dhasa. Free delivery across Gujarat.`
+    : `Buy ${product.name} online from Dilkhush, Dhasa, Gujarat — ₹${product.price}/kg. Homemade, pure, free delivery across Gujarat.`).slice(0, 160);
   return (
     <>
+      <Seo
+        title={`${cleanName} — ₹${product.price}/kg | Buy Online | Dilkhush Dhasa`}
+        description={seoDesc}
+        image={product.img_url || DEFAULT_IMAGE}
+        path={productPath}
+        type="product"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org', '@type': 'Product',
+            name: cleanName, image: [product.img_url || DEFAULT_IMAGE],
+            description: product.description || seoDesc, sku: product.slug || product._id,
+            brand: { '@type': 'Brand', name: 'Dilkhush' },
+            offers: {
+              '@type': 'Offer', url: SITE + productPath, priceCurrency: 'INR', price: String(product.price),
+              availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+              itemCondition: 'https://schema.org/NewCondition',
+              seller: { '@type': 'Organization', name: 'Dilkhush Kirana Store' },
+            },
+          },
+          breadcrumb([['Home', '/'], ['Products', '/products'], [cleanName, productPath]]),
+        ]}
+      />
       {showToast && (
         <div className="fixed top-4 right-4 z-[1100]">
           <div className="px-5 py-3 rounded-lg shadow-lg flex items-center gap-3 text-sm font-medium" style={{ background: 'var(--night)', color: '#FFF7EA', border: '1px solid var(--haldi)' }}>
@@ -537,8 +565,11 @@ const ProductDetailWrapper = () => {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/products/${id}`)
-      .then(r => r.json()).then(setProduct).catch(console.error).finally(() => setLoading(false));
+    const API = import.meta.env.VITE_API_URL;
+    const load = /^[0-9a-fA-F]{24}$/.test(id)
+      ? fetch(`${API}/products/${id}`).then(r => (r.ok ? r.json() : null))
+      : fetch(`${API}/products`).then(r => r.json()).then(list => (Array.isArray(list) ? list.find(p => p.slug === id) || null : null));
+    load.then(setProduct).catch(console.error).finally(() => setLoading(false));
   }, [id]);
   if (loading) return <Spinner />;
   if (!product) return <EmptyState icon={ShoppingBag} title="Product not found" />;
@@ -727,6 +758,23 @@ const BlogDetails = () => {
   );
   return (
     <div className="bandhani">
+      <Seo
+        title={`${blog.title} | Dilkhush Blog`}
+        description={String(blog.content || '').replace(/\s+/g, ' ').slice(0, 160)}
+        image={blog.image || DEFAULT_IMAGE}
+        path={`/blogs/${blog._id}`}
+        type="article"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org', '@type': 'BlogPosting',
+            headline: String(blog.title).slice(0, 110), image: [blog.image || DEFAULT_IMAGE],
+            datePublished: blog.createdAt, dateModified: blog.updatedAt || blog.createdAt,
+            author: { '@type': 'Person', name: blog.author || 'Dilkhush' },
+            publisher: { '@type': 'Organization', name: 'Dilkhush Kirana Store', logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` } },
+          },
+          breadcrumb([['Home', '/'], ['Blogs', '/blogs'], [blog.title, `/blogs/${blog._id}`]]),
+        ]}
+      />
       <div className="max-w-3xl mx-auto px-4 pt-10 pb-20">
         <button onClick={() => navigate('/blogs')} className="link-arrow mb-8" style={{ color: 'var(--ink-2)' }}>
           <ArrowLeft size={16} /> Back to Blogs
@@ -863,28 +911,28 @@ function App() {
         <GlobalLoader />
         <ScrollToTop />
         <Routes>
-          <Route path="/" element={<><Navbars /><Slider /><BusinessSection /><ProductCard /><PromiseBand /><DistributorsSection /><Blog /><Qna /><Footers /></>} />
-          <Route path="/products" element={<><Navbars /><ProductCard /><Footers /></>} />
-          <Route path="/my" element={<><Navbars /><MyOrders /><Footers /></>} />
-          <Route path="/about" element={<><Navbars /><About /><Footers /></>} />
-          <Route path="/cart" element={<><Navbars /><Cart /><Footers /></>} />
-          <Route path="/orders" element={<><Navbars /><MyOrders /><Footers /></>} />
-          <Route path="/order/:id" element={<><Navbars /><OrderDetails /><Footers /></>} />
-          <Route path="/checkout" element={<><Navbars /><Checkout /><Footers /></>} />
-          <Route path="/contact" element={<><Navbars /><Contact /><Footers /></>} />
-          <Route path="/blogs" element={<><Navbars /><Blog /><Footers /></>} />
+          <Route path="/" element={<><Seo path="/" /><Navbars /><Slider /><BusinessSection /><ProductCard /><PromiseBand /><DistributorsSection /><Blog /><Qna /><Footers /></>} />
+          <Route path="/products" element={<><Seo path="/products" title="Buy Saani, Kachariyu & Masala Online | Dilkhush Products" description="Shop homemade white & black kachariyu, saani, pure masala and more from Dilkhush, Dhasa. Fresh, pure, free delivery across Gujarat." /><Navbars /><ProductCard /><Footers /></>} />
+          <Route path="/my" element={<><Seo noindex title="My Orders | Dilkhush" /><Navbars /><MyOrders /><Footers /></>} />
+          <Route path="/about" element={<><Seo path="/about" title="About Dilkhush Kirana Store, Dhasa — Since 1999" description="The story of Dilkhush Kirana Store in Dhasa, Gujarat: homemade saani, kachariyu and pure spices made with care for 25+ years." /><Navbars /><About /><Footers /></>} />
+          <Route path="/cart" element={<><Seo noindex title="Your Cart | Dilkhush" /><Navbars /><Cart /><Footers /></>} />
+          <Route path="/orders" element={<><Seo noindex title="My Orders | Dilkhush" /><Navbars /><MyOrders /><Footers /></>} />
+          <Route path="/order/:id" element={<><Seo noindex title="Order Details | Dilkhush" /><Navbars /><OrderDetails /><Footers /></>} />
+          <Route path="/checkout" element={<><Seo noindex title="Secure Checkout | Dilkhush" /><Navbars /><Checkout /><Footers /></>} />
+          <Route path="/contact" element={<><Seo path="/contact" title="Contact Dilkhush, Dhasa — Call or WhatsApp +91 97230 89786" description="Contact Dilkhush Kirana Store at Dhasa Junction, Gujarat. Call or WhatsApp +91 97230 89786 for saani, kachariyu, masala, bulk and dealer orders." /><Navbars /><Contact /><Footers /></>} />
+          <Route path="/blogs" element={<><Seo path="/blogs" title="Blog — Stories of Tradition & Taste | Dilkhush" description="Recipes, traditions and news from the Dilkhush kitchen in Dhasa, Gujarat." /><Navbars /><Blog /><Footers /></>} />
           <Route path="/offers" element={<><Navbars /><Footers /></>} />
           <Route path="/product/:id" element={<><Navbars /><ProductDetailWrapper /><Footers /></>} />
           <Route path="/blogs/:id" element={<><Navbars /><BlogDetails /><Footers /></>} />
-          <Route path="/success" element={<><Navbars /><OrderSuccess /><Footers /></>} />
-          <Route path="/track-order" element={<><Navbars /><TrackOrder /><Footers /></>} />
-          <Route path="/cancel" element={<><Navbars /><OrderFailed /><Footers /></>} />
-          <Route path="/businesses" element={<><Navbars /><BusinessSection /><Footers /></>} />
+          <Route path="/success" element={<><Seo noindex title="Order Placed | Dilkhush" /><Navbars /><OrderSuccess /><Footers /></>} />
+          <Route path="/track-order" element={<><Seo path="/track-order" title="Track Your Order | Dilkhush" description="Track your Dilkhush order status with your order ID." /><Navbars /><TrackOrder /><Footers /></>} />
+          <Route path="/cancel" element={<><Seo noindex title="Payment Failed | Dilkhush" /><Navbars /><OrderFailed /><Footers /></>} />
+          <Route path="/businesses" element={<><Seo path="/businesses" title="Our Specialities — Kachariyu, Masala, Groundnut Oil & Cattle Feed | Dilkhush" description="Everything Dilkhush makes in Dhasa: homemade kachariyu, fresh-ground masala, pure groundnut oil and cattle feed. Enquire on WhatsApp." /><Navbars /><BusinessSection /><Footers /></>} />
           <Route path="/business/:slug" element={<><Navbars /><BusinessPage /><Footers /></>} />
-          <Route path="/custom" element={<><Navbars /><CustomBuilder /><Footers /></>} />
-          <Route path="/terms-conditions" element={<TermsPage />} />
-          <Route path="/privacy-policy" element={<PrivacyPage />} />
-          <Route path="/refund-policy" element={<RefundPage />} />
+          <Route path="/custom" element={<><Seo path="/custom" title="Build Your Own Masala Mix | Dilkhush" /><Navbars /><CustomBuilder /><Footers /></>} />
+          <Route path="/terms-conditions" element={<><Seo path="/terms-conditions" title="Terms & Conditions | Dilkhush" /><TermsPage /></>} />
+          <Route path="/privacy-policy" element={<><Seo path="/privacy-policy" title="Privacy Policy | Dilkhush" /><PrivacyPage /></>} />
+          <Route path="/refund-policy" element={<><Seo path="/refund-policy" title="Refund Policy | Dilkhush" /><RefundPage /></>} />
         </Routes>
       </Router>
     </CartProvider>

@@ -5,6 +5,7 @@ import {
   Leaf, Sprout, Package, Phone, Send, CheckCircle, Flame, Heart, Sparkles,
 } from 'lucide-react';
 import { SectionHead, Ornament, Lotus } from './Ornament';
+import { Seo, breadcrumb } from '../seo';
 import { MasalaArt, OilArt, FeedArt } from './Illustrations';
 import whiteKachariyu from '../img/white.jpeg';
 import blackKachariyu from '../img/black.jpeg';
@@ -245,6 +246,14 @@ export const BusinessPage = () => {
 
   return (
     <>
+      <Seo
+        path={`/business/${biz.slug}`}
+        title={biz.slug === 'kachariyu'
+          ? 'Kachariyu (કચરિયું) Online — Homemade Black & White Kachariyu | Dilkhush Dhasa'
+          : `${biz.name} (${biz.gu}) | Dilkhush Dhasa, Gujarat`}
+        description={`${biz.tagline} ${biz.intro}`.replace(/\s+/g, ' ').slice(0, 160)}
+        jsonLd={breadcrumb([['Home', '/'], ['Specialities', '/businesses'], [biz.name, `/business/${biz.slug}`]])}
+      />
       {/* Hero */}
       <section className="page-banner" style={{ background: biz.bg, textAlign: 'left', padding: '72px 0 64px' }}>
         <div className="garland" aria-hidden="true" />

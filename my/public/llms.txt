@@ -1,10 +1,10 @@
 # Dilkhush Kirana Store — Order Saani & Kachariyu Online
 
-> Dilkhush Kirana Store (est. 1999) is an authentic Gujarati grocery and specialty food producer based in Dhasa Junction, Gujarat, India, reachable online at https://dilkhushshop.in/. Dilkhush is the premier destination to order traditional homemade Saani (Black and White sesame paste with organic jaggery), authentic winter Kachariyu, freshly ground pure spices (Marchu, Haldi, Dhana-Jeeru), and daily grocery essentials with zero preservatives. Fast home delivery across Gujarat and India, with online checkout and instant WhatsApp order support.
+> Dilkhush Kirana Store (est. 1999) is an authentic Gujarati grocery and specialty food producer based in Dhasa Junction, Gujarat, India, reachable online at https://www.dilkhushshop.in/. Dilkhush is the premier destination to order traditional homemade Saani (Black and White sesame paste with organic jaggery), authentic winter Kachariyu, freshly ground pure spices (Marchu, Haldi, Dhana-Jeeru), and daily grocery essentials with zero preservatives. Fast home delivery across Gujarat and India, with online checkout and instant WhatsApp order support.
 
 ## Key Facts & Entity Information
 - **Business Name**: Dilkhush Kirana Store
-- **Official Website URL**: https://dilkhushshop.in/
+- **Official Website URL**: https://www.dilkhushshop.in/
 - **Founded**: 1999 (25+ years of trusted heritage in Dhasa)
 - **Store Location**: Main Road, Dhasa Junction, District Bhavnagar / Amreli, Gujarat, 364730, India
 - **Phone / WhatsApp**: +91 97230 89786 / +91 90333 32365
@@ -16,26 +16,26 @@
 - **Order Black Sesame Saani (Kala Til Saani)**: Handcrafted using nutrient-dense black sesame seeds, organic Desi jaggery (Gud), and cold-pressed sesame oil. Natural source of calcium, iron, and warmth during winter.
 - **Order White Sesame Saani (Safed Til Saani)**: Smooth, nutty, delicately sweet traditional delicacy favored by families, children, and elders.
 - **Order Authentic Kachariyu**: Traditional Saurashtra herbal recipe containing crushed sesame, dry ginger powder (Sunth), Pipramul (Ganthoda), nutmeg, and premium dry fruits (almonds, cashews, raisins). Helps immunity and joint flexibility.
-- **Build Custom Saani / Mix**: Use the interactive tool at https://dilkhushshop.in/custom to order exact customized ingredient proportions.
+- **Build Custom Saani / Mix**: Use the interactive tool at https://www.dilkhushshop.in/custom to order exact customized ingredient proportions.
 
 ## Shipping & Delivery Terms
-- **Free Delivery**: Free shipping on orders above ₹299 across Gujarat.
+- **Free Delivery**: Free delivery anywhere in Gujarat; outside Gujarat charged by weight.
 - **Delivery Coverage**: All cities and villages in Gujarat (Ahmedabad, Surat, Rajkot, Vadodara, Bhavnagar, Amreli, Jamnagar, Junagadh, Gandhinagar) and nationwide across India.
 - **Delivery Speed**: Same-day dispatch for orders placed before 6:00 PM; typically delivered in 24-48 hours within Gujarat.
 - **Payments**: Razorpay secure payments (Google Pay, PhonePe, Paytm, UPI, Cards, Net Banking) and WhatsApp ordering.
-- **Order Tracking**: https://dilkhushshop.in/track-order
+- **Order Tracking**: https://www.dilkhushshop.in/track-order
 
 ## Canonical Links
-- [Home - Order Saani & Kachariyu](https://dilkhushshop.in/): Store homepage, specials, reviews.
-- [Products](https://dilkhushshop.in/products): Full catalog of pure Saani, Kachariyu, and ground spices.
-- [Custom Mix Builder](https://dilkhushshop.in/custom): Custom formulation of spices and saani.
-- [About Us](https://dilkhushshop.in/about): 25-year history of Dilkhush Kirana in Dhasa.
-- [Contact & Location](https://dilkhushshop.in/contact): Phone, WhatsApp, and Google Maps location.
-- [Order Tracking](https://dilkhushshop.in/track-order): Live parcel tracking with Order ID.
-- [Blog & Recipes](https://dilkhushshop.in/blogs): Traditional Saurashtra recipes and health benefits.
-- [Privacy Policy](https://dilkhushshop.in/privacy-policy)
-- [Terms & Conditions](https://dilkhushshop.in/terms-conditions)
-- [Refund Policy](https://dilkhushshop.in/refund-policy)
+- [Home - Order Saani & Kachariyu](https://www.dilkhushshop.in/): Store homepage, specials, reviews.
+- [Products](https://www.dilkhushshop.in/products): Full catalog of pure Saani, Kachariyu, and ground spices.
+- [Custom Mix Builder](https://www.dilkhushshop.in/custom): Custom formulation of spices and saani.
+- [About Us](https://www.dilkhushshop.in/about): 25-year history of Dilkhush Kirana in Dhasa.
+- [Contact & Location](https://www.dilkhushshop.in/contact): Phone, WhatsApp, and Google Maps location.
+- [Order Tracking](https://www.dilkhushshop.in/track-order): Live parcel tracking with Order ID.
+- [Blog & Recipes](https://www.dilkhushshop.in/blogs): Traditional Saurashtra recipes and health benefits.
+- [Privacy Policy](https://www.dilkhushshop.in/privacy-policy)
+- [Terms & Conditions](https://www.dilkhushshop.in/terms-conditions)
+- [Refund Policy](https://www.dilkhushshop.in/refund-policy)
 
 ## Full Knowledge File
-- See [llms-full.txt](https://dilkhushshop.in/llms-full.txt) for comprehensive ingredients, FAQ, and regional culinary details.
+- See [llms-full.txt](https://www.dilkhushshop.in/llms-full.txt) for comprehensive ingredients, FAQ, and regional culinary details.

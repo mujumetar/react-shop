@@ -82,7 +82,23 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!.*\\.[a-zA-Z0-9]+$).*)",
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/product/:id",
+      "destination": "/api/seo?type=product&id=:id"
+    },
+    {
+      "source": "/business/:slug",
+      "destination": "/api/seo?type=business&id=:slug"
+    },
+    {
+      "source": "/blogs/:id",
+      "destination": "/api/seo?type=blog&id=:id"
+    },
+    {
+      "source": "/((?!api/)(?!.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
     }
   ]

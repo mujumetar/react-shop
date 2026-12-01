@@ -1,5 +1,5 @@
 # Robots.txt for Dilkhush Kirana Store
-# Domain: https://dilkhushshop.in/
+# Domain: https://www.dilkhushshop.in/
 
 User-agent: *
 Allow: /
@@ -19,6 +19,10 @@ Disallow: /order/
 Disallow: /my
 Disallow: /cancel
 Disallow: /success
+Disallow: /api/
+Allow: /businesses
+Allow: /business/
+Allow: /product/
 
 # AI, LLM & Answer Engine Crawlers (explicitly welcomed for AEO & GEO)
 User-agent: GPTBot
@@ -58,4 +62,4 @@ User-agent: anthropic-ai
 Allow: /
 
 # Sitemap
-Sitemap: https://dilkhushshop.in/sitemap.xml
+Sitemap: https://www.dilkhushshop.in/sitemap.xml
